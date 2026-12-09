@@ -175,7 +175,7 @@ button:hover {
     border: none;
     box-shadow: none;
     color: #4f46e5;
-    /* Matches your theme's indigo/blue accent, or use #64748b for gray */
+
     font-size: 1.5rem;
     padding: 4px 8px;
     cursor: pointer;
