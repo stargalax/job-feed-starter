@@ -96,7 +96,7 @@ from fastapi import FastAPI, Query
 app = FastAPI(title="Job Feed API")
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],  # Development only
+    allow_origins=["https://job-feed-starter-frontend.vercel.app/"],  # Development only
     allow_credentials=False,
     allow_methods=["GET"],
     allow_headers=["*"],

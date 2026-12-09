@@ -1,6 +1,6 @@
 
 const searchBtn = document.getElementById("search-btn");
-const API_BASE = "http://127.0.0.1:8000";
+const API_BASE = "https://job-feed-starter-hy3k.onrender.com";
 
 const searchInput = document.getElementById("search-input");
 const cityFilter = document.getElementById("city-filter");
