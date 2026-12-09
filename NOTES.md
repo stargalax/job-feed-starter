@@ -1,5 +1,5 @@
 
-# What I came
+# What I was given
 When I ran the tests , I noticed 3 issues, judging on their names it was easy to understand where and what the fix needed to be
 - Issue 1:  test_city_aliases_ignore_case -->  the city names were being treated differently based on their case 
 - Issue 2:  test_min_years_takes_the_lowest_number --> From the input the latter number was being taken not the lower end

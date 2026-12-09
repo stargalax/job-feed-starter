@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JobFeed | Admin Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="layout">
+
+        <aside class="sidebar">
+            <div class="brand">◈ JobFeed</div>
+
+            <p class="nav-label">WORKSPACE</p>
+            <a class="nav-item active" href="#">▦ Dashboard</a>
+
+
+            <div class="sidebar-bottom">
+                <div class="profile-icon">JF</div>
+                <div>
+                    <strong>JobFeed Admin</strong>
+                    <small>Job discovery</small>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main-content">
+
+            <header class="topbar">
+                <div>
+                    <h1>Dashboard</h1>
+                    <p>Explore opportunities for freshers.</p>
+                </div>
+                <div class="api-indicator">
+                    <span id="status-dot"></span>
+                    <span id="api-status">Connecting...</span>
+                </div>
+            </header>
+
+            <section class="stats">
+                <div class="stat-card">
+                    <span>Matching Jobs</span>
+                    <h2 id="job-count">—</h2>
+                    <small>Based on your filters</small>
+                </div>
+
+                <div class="stat-card">
+                    <span>Selected City</span>
+                    <h2 id="city-stat">All Cities</h2>
+                    <small>Current location filter</small>
+                </div>
+
+                <div class="stat-card">
+                    <span>Experience Filter</span>
+                    <h2>Fresher</h2>
+                    <small>Up to 1 year minimum experience</small>
+                </div>
+            </section>
+
+            <section class="jobs-section" id="jobs">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Job Listings</h2>
+                        <p>Search and explore available opportunities.</p>
+                    </div>
+                    <button id="clear-btn">↻</button>
+
+                </div>
+                <div class="filters">
+                    <div class="search-box">
+                        <span>⌕</span>
+                        <input type="text" id="search-input" placeholder="Search job roles, e.g. analyst...">
+                    </div>
+
+                    <button id="search-btn">Search</button>
+
+                    <label for="city-filter">Filter by city</label>
+
+                    <select id="city-filter">
+                        <option value="">All Cities</option>
+                        <option value="Pune">Pune</option>
+                        <option value="Bengaluru">Bengaluru</option>
+                        <option value="Mumbai">Mumbai</option>
+                        <option value="New Delhi">New Delhi</option>
+                        <option value="Gurugram">Gurugram</option>
+                    </select>
+                </div>
+
+                <div id="message" class="message">
+                    Loading jobs...
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>JOB TITLE</th>
+                                <th>COMPANY</th>
+                                <th>LOCATION</th>
+                                <th>EXPERIENCE</th>
+                                <th>POSTED</th>
+                            </tr>
+                        </thead>
+                        <tbody id="jobs-table">
+                        </tbody>
+                    </table>
+                </div>
+
+            </section>
+
+            <footer>
+                JobFeed · Built with Python, FastAPI and JavaScript
+            </footer>
+
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

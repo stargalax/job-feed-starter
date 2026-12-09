@@ -1,6 +1,6 @@
 """Tiny job feed for freshers. Read data/jobs.json, clean it, and filter it."""
 import json, re
-
+from fastapi.middleware.cors import CORSMiddleware
 CITY_ALIASES = {"bangalore": "Bengaluru", "gurgaon": "Gurugram", "delhi": "New Delhi", "navi mumbai": "Mumbai"}
 
 def load(path="data/jobs.json"):
@@ -94,12 +94,18 @@ from fastapi import FastAPI, Query
 
 
 app = FastAPI(title="Job Feed API")
-
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],  # Development only
+    allow_credentials=False,
+    allow_methods=["GET"],
+    allow_headers=["*"],
+)
 
 @app.get("/jobs")
 def get_jobs(
     city: str | None = None,
-    q: str | None = Query(default=None),
+    q: str | None = None,
     fresher_only: bool = True
 ):
     jobs = load("data/jobs.json")
