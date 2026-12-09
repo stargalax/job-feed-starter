@@ -102,6 +102,21 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+@app.get("/")
+def home():
+    return {
+        "message": "Welcome to Job Feed API!",
+        "instructions": "Add query parameters to the /jobs endpoint to filter job listings.",
+        "examples": {
+            "all_fresher_jobs": "/jobs?fresher_only=true",
+            "jobs_in_pune": "/jobs?city=Pune",
+            "search_analyst": "/jobs?q=analyst",
+            "pune_analyst_jobs": "/jobs?city=Pune&q=analyst"
+        },
+        "documentation": "/docs"
+    }
+
+
 @app.get("/jobs")
 def get_jobs(
     city: str | None = None,
